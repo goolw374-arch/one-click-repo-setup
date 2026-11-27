@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.oneclick import build_plan
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from one_click_repo_setup.cli import build_plan  # noqa: E402
 
 
 class RepoOneClickTest(unittest.TestCase):

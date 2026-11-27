@@ -1,7 +1,12 @@
 .venv/
+.venv-onboard/
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
 SETUP_PLAN.md
+SETUP_RESULT.md
 .env
 .env.*
 .DS_Store

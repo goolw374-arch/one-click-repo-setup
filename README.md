@@ -33,17 +33,27 @@ RepoOneClick 把这件事标准化：
 
 ---
 
+## 安装
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e .
+```
+
+> Windows 把 `bin/` 换成 `Scripts\`。
+
 ## 快速开始
 
 ### 只生成计划（安全默认）
 
 ```bash
-git clone https://github.com/你的用户名/one-click-repo-setup.git
-cd one-click-repo-setup
+oneclick --repo path/to/old-repo --out SETUP_PLAN.md
+```
 
-python scripts/oneclick.py \
-  --repo path/to/old-repo \
-  --out SETUP_PLAN.md
+或不用安装：
+
+```bash
+python scripts/oneclick.py --repo path/to/old-repo --out SETUP_PLAN.md
 ```
 
 打开 `SETUP_PLAN.md`，里面会有：
@@ -60,10 +70,13 @@ python scripts/oneclick.py \
 ### 一键安装 + 跑测试（隔离副本）
 
 ```bash
-python scripts/oneclick.py \
-  --repo path/to/old-repo \
-  --out SETUP_PLAN.md \
-  --auto
+oneclick --repo path/to/old-repo --out SETUP_PLAN.md --auto
+```
+
+或：
+
+```bash
+python scripts/oneclick.py --repo path/to/old-repo --out SETUP_PLAN.md --auto
 ```
 
 它会：
@@ -137,14 +150,35 @@ flowchart LR
 
 ```text
 one-click-repo-setup/
-├─ SKILL.md                 # Skill 定义
-├─ AGENTS.md                # 给 AI 的项目说明
-├─ PROMPTS.md               # 复制给 Codex/Claude/Harness 的提示词
-├─ scripts/oneclick.py  # 只读扫描器
+├─ README.md
+├─ LICENSE
+├─ CONTRIBUTING.md
+├─ SECURITY.md
+├─ CHANGELOG.md
+├─ AGENTS.md
+├─ SKILL.md
+├─ PROMPTS.md
+├─ pyproject.toml
+├─ .github/workflows/ci.yml
+├─ src/one_click_repo_setup/
+│  ├─ __init__.py
+│  └─ cli.py
+├─ scripts/oneclick.py       # 不安装也能跑的兼容入口
 ├─ tests/test_oneclick.py
-├─ examples/SETUP_PLAN.example.md
-└─ README.md
+├─ docs/
+│  ├─ usage.md
+│  ├─ design.md
+│  └─ safety.md
+└─ examples/SETUP_PLAN.example.md
 ```
+
+## 文档
+
+- [使用](docs/usage.md)
+- [设计](docs/design.md)
+- [安全](SECURITY.md)
+- [贡献](CONTRIBUTING.md)
+- [变更](CHANGELOG.md)
 
 ## 来源
 
