@@ -1,9 +1,9 @@
 # RepoOneClick · 一键仓库配置 Skill
 
-> 给历史遗留 GitHub 项目做“配置体检”：只读扫描 → 生成 `SETUP_PLAN.md` → 指导 AI 在沙箱里安装/测试 → 交 PR。
+> 一条命令扫描旧仓库，在隔离副本中安装依赖、运行测试并生成报告。
 
-**Skill 名称：** `repo-oneclick`  
-**仓库名建议：** `one-click-repo-setup`
+**GitHub 仓库：** `one-click-repo-setup`  
+**Skill 名称：** `repo-oneclick`
 
 ---
 
