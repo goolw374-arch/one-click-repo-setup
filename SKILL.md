@@ -27,12 +27,20 @@ description: Read-only scan of an old GitHub repository, generate a setup plan, 
 打开仓库
   → python scripts/repo_onboard.py --repo . --out SETUP_PLAN.md
   → 人确认环境变量/服务/私有依赖
-  → 沙箱安装
-  → 跑测试/构建
+  → python scripts/repo_onboard.py --repo . --auto
+  → 读 SETUP_RESULT.md
   → 失败定位（不改业务代码）
   → 补 .env.example / AGENTS.md / bootstrap
   → PR + 报告
 ```
+
+`--auto` 会在临时副本里安装并跑测试/构建：
+
+- 默认 `npm install --ignore-scripts`；
+- Python 建 `.venv-onboard`；
+- 不复制 `.env`、`private`、`synthetic`、`uploads`；
+- 不 push；
+- 原仓库不改。
 
 ## 扫描内容
 

@@ -35,6 +35,8 @@ RepoOnboard 把这件事标准化：
 
 ## 快速开始
 
+### 只生成计划（安全默认）
+
 ```bash
 git clone https://github.com/你的用户名/repo-onboarding-skill.git
 cd repo-onboarding-skill
@@ -54,6 +56,32 @@ python scripts/repo_onboard.py \
 - 需要人工确认的问题。
 
 示例：[examples/SETUP_PLAN.example.md](examples/SETUP_PLAN.example.md)
+
+### 一键安装 + 跑测试（隔离副本）
+
+```bash
+python scripts/repo_onboard.py \
+  --repo path/to/old-repo \
+  --out SETUP_PLAN.md \
+  --auto
+```
+
+它会：
+
+1. 复制仓库到临时目录（**不碰原仓库**）；
+2. 复制时排除 `.git`、`node_modules`、`.venv*`、`.env`、`data/samples/private`、`data/synthetic`、`uploads`；
+3. Node 默认 `npm install --ignore-scripts`；
+4. Python 创建 `.venv-onboard` 并安装；
+5. 跑测试/构建；
+6. 写 `SETUP_RESULT.md`（命令、退出码、日志尾部）；
+7. 清理临时目录（可 `--keep-workdir` 保留）。
+
+安全默认：
+
+- 不执行 npm 生命周期脚本（需要时加 `--allow-scripts`）；
+- 不读/不复制 `.env`；
+- 不 push；
+- 原仓库不被修改。
 
 ---
 

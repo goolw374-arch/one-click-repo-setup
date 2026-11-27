@@ -21,24 +21,21 @@
 输出：检测结果、计划、需要我确认的 3–5 个问题。
 ```
 
-## 2. 沙箱执行
+## 2. 一键沙箱执行
 
 ```text
-SETUP_PLAN.md 已确认。现在在隔离环境里执行。
+SETUP_PLAN.md 已确认。现在执行：
+
+python scripts/repo_onboard.py --repo <path> --out SETUP_PLAN.md --auto
 
 要求：
-1. 优先 Docker / venv / 临时目录；
-2. 每条命令记录退出码；
-3. 先跑测试，再跑构建；
-4. 失败时只定位，不改业务代码；
-5. 不执行未审计的 postinstall / setup.py / make；
-6. 不打印任何 Key。
+1. 只在临时副本里安装/测试，不碰原仓库；
+2. 默认 --ignore-scripts；不要自动加 --allow-scripts；
+3. 不读取/复制 .env；
+4. 不 push；
+5. 读 SETUP_RESULT.md，只定位失败，不改业务代码。
 
-完成后输出：
-- 执行命令清单；
-- 成功/失败；
-- 失败原因；
-- 建议下一步（不直接改代码）。
+完成后输出：命令、退出码、失败原因、下一步建议。
 ```
 
 ## 3. 交付 PR

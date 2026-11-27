@@ -11,6 +11,7 @@ RepoOnboard：旧仓库配置 Skill。
 
 ```bash
 python scripts/repo_onboard.py --repo path/to/repo --out SETUP_PLAN.md
+python scripts/repo_onboard.py --repo path/to/repo --out SETUP_PLAN.md --auto
 python -m unittest discover -s tests -v
 ```
 
