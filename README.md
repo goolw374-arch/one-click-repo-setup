@@ -1,9 +1,9 @@
-# RepoOnboard · 旧仓库配置 Skill
+# RepoOneClick · 一键仓库配置 Skill
 
 > 给历史遗留 GitHub 项目做“配置体检”：只读扫描 → 生成 `SETUP_PLAN.md` → 指导 AI 在沙箱里安装/测试 → 交 PR。
 
-**Skill 名称：** `repo-onboarding`  
-**仓库名建议：** `repo-onboarding-skill`
+**Skill 名称：** `repo-oneclick`  
+**仓库名建议：** `one-click-repo-setup`
 
 ---
 
@@ -17,7 +17,7 @@
 - 新人接手要花半天猜环境；
 - AI 直接 `npm install` / `pip install` 有供应链风险。
 
-RepoOnboard 把这件事标准化：
+RepoOneClick 把这件事标准化：
 
 ```text
 只读扫描 → SETUP_PLAN.md → 人确认 → 沙箱执行 → 测试/构建 → PR
@@ -25,7 +25,7 @@ RepoOnboard 把这件事标准化：
 
 ## 它不做什么
 
-- ❌ 不是“一键安装所有旧项目”；
+- ❌ 不是“保证所有旧项目都能一键跑起来”；
 - ❌ 不自动执行未审计的 `postinstall` / `setup.py` / `make`；
 - ❌ 不处理私有依赖、数据库、密钥；
 - ❌ 不修业务代码；
@@ -38,10 +38,10 @@ RepoOnboard 把这件事标准化：
 ### 只生成计划（安全默认）
 
 ```bash
-git clone https://github.com/你的用户名/repo-onboarding-skill.git
-cd repo-onboarding-skill
+git clone https://github.com/你的用户名/one-click-repo-setup.git
+cd one-click-repo-setup
 
-python scripts/repo_onboard.py \
+python scripts/oneclick.py \
   --repo path/to/old-repo \
   --out SETUP_PLAN.md
 ```
@@ -60,7 +60,7 @@ python scripts/repo_onboard.py \
 ### 一键安装 + 跑测试（隔离副本）
 
 ```bash
-python scripts/repo_onboard.py \
+python scripts/oneclick.py \
   --repo path/to/old-repo \
   --out SETUP_PLAN.md \
   --auto
@@ -136,19 +136,19 @@ flowchart LR
 ## 目录
 
 ```text
-repo-onboarding-skill/
+one-click-repo-setup/
 ├─ SKILL.md                 # Skill 定义
 ├─ AGENTS.md                # 给 AI 的项目说明
 ├─ PROMPTS.md               # 复制给 Codex/Claude/Harness 的提示词
-├─ scripts/repo_onboard.py  # 只读扫描器
-├─ tests/test_repo_onboard.py
+├─ scripts/oneclick.py  # 只读扫描器
+├─ tests/test_oneclick.py
 ├─ examples/SETUP_PLAN.example.md
 └─ README.md
 ```
 
 ## 来源
 
-这套 Skill 从 [微法律智能体项目](https://github.com/goolw374-arch/micro-legal-agent) 的 `skills/repo-onboarding/` 抽出，独立维护。
+这套 Skill 从 [微法律智能体项目](https://github.com/goolw374-arch/micro-legal-agent) 的 `skills/repo-oneclick/` 抽出，独立维护。
 
 ## 联系
 

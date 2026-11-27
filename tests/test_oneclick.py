@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.repo_onboard import build_plan
+from scripts.oneclick import build_plan
 
 
-class RepoOnboardTest(unittest.TestCase):
+class RepoOneClickTest(unittest.TestCase):
     def test_detects_node_and_python(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

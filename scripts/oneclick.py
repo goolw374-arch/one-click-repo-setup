@@ -1,8 +1,8 @@
 """扫描一个仓库，生成 SETUP_PLAN.md（只读，不执行任何安装脚本）。
 
 用法：
-    python scripts/repo_onboard.py --repo .
-    python scripts/repo_onboard.py --repo path/to/repo --out SETUP_PLAN.md
+    python scripts/oneclick.py --repo .
+    python scripts/oneclick.py --repo path/to/repo --out SETUP_PLAN.md
 """
 
 from __future__ import annotations

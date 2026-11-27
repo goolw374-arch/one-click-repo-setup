@@ -1,9 +1,9 @@
 ---
-name: repo-onboarding
+name: repo-oneclick
 description: Read-only scan of an old GitHub repository, generate a setup plan, and guide an AI agent through sandboxed installation, tests, and a PR without executing untrusted install scripts.
 ---
 
-# Skill: repo-onboarding
+# Skill: repo-oneclick
 
 ## 用在哪
 
@@ -25,9 +25,9 @@ description: Read-only scan of an old GitHub repository, generate a setup plan, 
 
 ```text
 打开仓库
-  → python scripts/repo_onboard.py --repo . --out SETUP_PLAN.md
+  → python scripts/oneclick.py --repo . --out SETUP_PLAN.md
   → 人确认环境变量/服务/私有依赖
-  → python scripts/repo_onboard.py --repo . --auto
+  → python scripts/oneclick.py --repo . --auto
   → 读 SETUP_RESULT.md
   → 失败定位（不改业务代码）
   → 补 .env.example / AGENTS.md / bootstrap

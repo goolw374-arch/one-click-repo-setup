@@ -3,13 +3,13 @@
 ## 1. 只读扫描
 
 ```text
-你是 RepoOnboard 助手。先读 AGENTS.md、SKILL.md。
+你是 RepoOneClick 助手。先读 AGENTS.md、SKILL.md。
 
 目标：对仓库 <path/url> 做只读配置扫描，不执行任何安装脚本。
 
 步骤：
 1. 列出项目结构、语言、包管理器；
-2. 运行 python scripts/repo_onboard.py --repo <path> --out SETUP_PLAN.md；
+2. 运行 python scripts/oneclick.py --repo <path> --out SETUP_PLAN.md；
 3. 阅读 README / CI / Dockerfile / .env.example；
 4. 输出需要人工确认的问题。
 
@@ -26,7 +26,7 @@
 ```text
 SETUP_PLAN.md 已确认。现在执行：
 
-python scripts/repo_onboard.py --repo <path> --out SETUP_PLAN.md --auto
+python scripts/oneclick.py --repo <path> --out SETUP_PLAN.md --auto
 
 要求：
 1. 只在临时副本里安装/测试，不碰原仓库；

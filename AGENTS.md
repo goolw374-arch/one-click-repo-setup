@@ -4,14 +4,14 @@
 
 ## 项目
 
-RepoOnboard：旧仓库配置 Skill。  
+RepoOneClick：一键仓库配置 Skill。  
 只读扫描旧 GitHub 项目，生成 `SETUP_PLAN.md`，指导 AI 在沙箱里安装/测试，最后交 PR。
 
 ## 命令
 
 ```bash
-python scripts/repo_onboard.py --repo path/to/repo --out SETUP_PLAN.md
-python scripts/repo_onboard.py --repo path/to/repo --out SETUP_PLAN.md --auto
+python scripts/oneclick.py --repo path/to/repo --out SETUP_PLAN.md
+python scripts/oneclick.py --repo path/to/repo --out SETUP_PLAN.md --auto
 python -m unittest discover -s tests -v
 ```
 
