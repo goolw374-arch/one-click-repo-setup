@@ -1,5 +1,7 @@
 # RepoOneClick · 一键仓库配置 Skill
 
+中文 | [English](./README.en.md)
+
 > 一条命令扫描旧仓库，在隔离副本中安装依赖、运行测试并生成报告。
 
 **GitHub 仓库：** `one-click-repo-setup`  
